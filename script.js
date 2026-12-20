@@ -327,13 +327,16 @@ function bindEvents() {
 
   window.addEventListener("hashchange", handleHashRoute);
 
-  // Recalcul fluide de la grille quand la fenêtre change de taille
+  // Recalcul uniquement si la largeur change (évite le retour en haut sur mobile)
+  let lastWindowWidth = window.innerWidth;
   let resizeTimer;
   window.addEventListener("resize", () => {
+    if (window.innerWidth === lastWindowWidth) return;
+    lastWindowWidth = window.innerWidth;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       if (activeView !== "collections") renderWall();
-    }, 120);
+    }, 150);
   });
 
   // Contrôles Lightbox
