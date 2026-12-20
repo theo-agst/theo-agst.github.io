@@ -2,17 +2,33 @@
   {
     "src": "images/IMG_8985 2.jpg",
     "date": "2025-08-07",
-    "title": "",
-    "location": "Tête de la cassille",
-    "specs": "250mm · f/5,6",
+    "title": "Tête de la Cassille, ALT. 3069m",
+    "location": "Col du Chardonnet",
+    "specs": "250mm · f/5,6 · ISO400",
     "collections": ["Août 2025"]
   },
   {
-    "src": "images/2026-11-sommet-02.jpg",
-    "date": "2026-11-14",
-    "title": "",
-    "location": "",
-    "specs": "",
-    "collections": ["Ma première sortie"]
-  }
+    "src": "images/IMG_8953.jpg",
+    "date": "2025-08-07",
+    "title": "Les Agneaux,ALT. 3664M",
+    "location": "Col du Chardonnet",
+    "specs": "100mm · f/5,6 · ISO160",
+    "collections": ["Août 2025"]
+  },
+  {
+    "src": "images/IMG_8936 2.jpg",
+    "date": "2025-08-07",
+    "title": "Barre des Écrins,ALT. 4102M",
+    "location": "Col du Chardonnet",
+    "specs": "55mm · f/4,5 · ISO160",
+    "collections": ["Août 2025"]
+  },
+  {
+    "src": "images/IMG_0517.jpg",
+    "date": "2026-10-28",
+    "title": "Lune sur le Combeynot",
+    "location": "Briançon",
+    "specs": "250mm · f/10 · ISO200",
+    "collections": ["Automne 2026"]
+  },
 ]
