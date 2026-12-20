@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>theo_agst — Photographie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand" id="brand-link">theo_agst</a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <button type="button" class="nav-btn active" data-view="wall">Galerie</button>
+        <button type="button" class="nav-btn" data-view="collections">Collections</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Vue Mur de photos (accueil + vue d'une collection spécifique) -->
+    <section id="wall-view">
+      <div id="collection-header" class="collection-header hidden">
+        <button type="button" id="back-to-collections" class="back-btn">&larr; Collections</button>
+        <h1 id="collection-title" class="serif-title"></h1>
+        <p id="collection-meta" class="collection-meta"></p>
+      </div>
+
+      <div id="year-filters" class="filter-bar" aria-label="Filtrer par année"></div>
+
+      <div id="gallery" class="justified-gallery" aria-live="polite">
+        <p class="loading-msg">Chargement de la galerie...</p>
+      </div>
+    </section>
+
+    <!-- Vue Rubrique Collections -->
+    <section id="collections-view" class="hidden">
+      <div class="section-intro">
+        <h1 class="serif-title">Collections</h1>
+        <p class="section-subtitle">Séries par sorties, saisons et projets</p>
+      </div>
+      <div id="collections-grid" class="collections-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="current-year"></span> theo_agst</p>
+  </footer>
+
+  <!-- Visionneuse plein écran (Lightbox) -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Visionneuse photo">
+    <button type="button" class="lb-close" id="lb-close" aria-label="Fermer">&times;</button>
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Photo précédente">&#8249;</button>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Photo suivante">&#8250;</button>
+
+    <div class="lb-stage">
+      <img id="lb-img" src="" alt="" />
+      <div class="lb-caption">
+        <div class="lb-caption-main">
+          <span id="lb-title" class="lb-title"></span>
+          <span id="lb-date" class="lb-date"></span>
+        </div>
+        <div id="lb-details" class="lb-details"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
