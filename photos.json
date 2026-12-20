@@ -1,66 +1,18 @@
 [
   {
-    "src": "https://picsum.photos/seed/alpes1/1600/1067",
+    "src": "images/2026-11-sommet-01.jpg",
     "date": "2026-11-14",
-    "title": "Crête d'automne",
-    "location": "Hautes-Alpes",
-    "specs": "150mm · f/5.6",
-    "collections": ["Sortie Automne", "Montagne"]
+    "title": "Titre de la photo",
+    "location": "Lieu",
+    "specs": "55mm · f/8",
+    "collections": ["Ma première sortie"]
   },
   {
-    "src": "https://picsum.photos/seed/alpes2/1000/1500",
+    "src": "images/2026-11-sommet-02.jpg",
     "date": "2026-11-14",
-    "title": "Face nord",
-    "location": "Hautes-Alpes",
-    "specs": "55mm · f/8",
-    "collections": ["Sortie Automne", "Montagne"]
-  },
-  {
-    "src": "https://picsum.photos/seed/alpes3/1400/1400",
-    "date": "2026-08-12",
-    "title": "Lumière d'altitude",
-    "location": "Col du Granon",
-    "specs": "150mm · f/8",
-    "collections": ["Été en altitude"]
-  },
-  {
-    "src": "https://picsum.photos/seed/alpes4/2100/900",
-    "date": "2026-08-12",
-    "title": "Horizon panoramique",
-    "location": "Massif des Écrins",
-    "specs": "55mm · f/11",
-    "collections": ["Été en altitude", "Montagne"]
-  },
-  {
-    "src": "https://picsum.photos/seed/alpes5/1600/1067",
-    "date": "2025-12-28",
-    "title": "Premières neiges",
-    "location": "Briançonnais",
-    "specs": "55mm · f/4",
-    "collections": ["Hiver 2025"]
-  },
-  {
-    "src": "https://picsum.photos/seed/alpes6/1067/1600",
-    "date": "2025-12-28",
-    "title": "Arête givrée",
-    "location": "Briançonnais",
-    "specs": "150mm · f/5.6",
-    "collections": ["Hiver 2025", "Montagne"]
-  },
-  {
-    "src": "https://picsum.photos/seed/alpes7/1600/1067",
-    "date": "2025-07-19",
-    "title": "Bivouac au lever du jour",
-    "location": "Massif du Combeynot",
-    "specs": "55mm · f/8",
-    "collections": ["Été en altitude"]
-  },
-  {
-    "src": "https://picsum.photos/seed/alpes8/1200/1500",
-    "date": "2025-07-19",
-    "title": "Dernières lueurs",
-    "location": "Massif du Combeynot",
-    "specs": "150mm · f/4",
-    "collections": ["Été en altitude"]
+    "title": "",
+    "location": "",
+    "specs": "",
+    "collections": ["Ma première sortie"]
   }
 ]
