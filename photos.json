@@ -70,5 +70,38 @@
     "location": "Col du Chardonnet",
     "specs": "55mm · f/4 · ISO250",
     "collections": ["Août 2025"]
+  },
+  {
+    "src": "images/IMG_0414 2.jpg",
+    "date": "2026-10-16",
+    "title": "Panda roux",
+    "location": "Lyon",
+    "specs": "250mm · f/11 · ISO6400",
+    "collections": ["Automne 2026"]
+  },
+  {
+    "src": "images/IMG_0462.jpg",
+    "date": "2026-10-16",
+    "title": "Vallée étroite",
+    "location": "Névache",
+    "specs": "35mm · f/7,1 · ISO100",
+    "collections": ["Automne 2026"]
+  },
+  {
+    "src": "images/IMG_7577.jpg",
+    "date": "2026-10-16",
+    "title": "Mont Pelvoux, ALT. 3943 m",
+    "location": "Col de Méa",
+    "specs": "100mm · f/11 · ISO100",
+    "collections": ["Hiver 2025"]
+  },
+  {
+    "src": "images/IMG_9918.jpg",
+    "date": "2026-10-16",
+    "title": "@francois.mottet",
+    "location": "Serre Chevalier",
+    "specs": "125mm · f/9 · ISO100",
+    "collections": ["Hiver 2026"]
   }
+  
 ]
