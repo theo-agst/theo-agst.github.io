@@ -18,7 +18,7 @@
   {
     "src": "images/IMG_8936 2.jpg",
     "date": "2025-08-07",
-    "title": "Barre des Écrins,ALT. 4102M",
+    "title": "Barre des Écrins, ALT. 4102M",
     "location": "Col du Chardonnet",
     "specs": "55mm · f/4,5 · ISO160",
     "collections": ["Août 2025"]
@@ -53,6 +53,22 @@
     "title": "Les Agneaux et la Barre des Écrins",
     "location": "Col du Chardonnet",
     "specs": "55mm · f/4,5 · ISO100",
+    "collections": ["Août 2025"]
+  },
+  {
+    "src": "images/IMG_0221.jpg",
+    "date": "2026-08-12",
+    "title": "Pic Gaspard",
+    "location": "Col du Granon",
+    "specs": "250mm · f/5,6 · ISO1250",
+    "collections": ["Août 2026"]
+  },
+  {
+    "src": "images/IMG_8899 2.jpg",
+    "date": "2025-08-07",
+    "title": "La Meije, ALT. 3983M",
+    "location": "Col du Chardonnet",
+    "specs": "55mm · f/4 · ISO250",
     "collections": ["Août 2025"]
   }
 ]
