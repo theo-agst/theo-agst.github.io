@@ -55,7 +55,11 @@ async function init() {
   } catch (err) {
     galleryEl.innerHTML = `<p class="loading-msg">Impossible de charger photos.json.</p>`;
     console.error(err);
-  }
+  } finally {
+    const preloader = document.getElementById("preloader");
+    if (preloader) {
+      requestAnimationFrame(() => preloader.classList.add("is-hidden"));
+    }
 }
 
 function getImageRatio(src) {
