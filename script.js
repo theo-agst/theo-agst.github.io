@@ -37,10 +37,40 @@ function hidePreloader() {
   }, 550);
 }
 
-// Chargement des photos et calcul automatique de leur ratio d'origine
+// Attend que les premières images visibles soient décodées avant de lever le rideau
+async function waitForVisibleImages() {
+  const selector = activeView === "collections"
+    ? "#collections-grid img"
+    : "#gallery img";
+  const imgs = Array.from(document.querySelectorAll(selector)).slice(0, 8);
+
+  const decodePromises = imgs.map((img) => {
+    if (img.complete && img.naturalWidth > 0) {
+      return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+    }
+    return new Promise((resolve) => {
+      const done = () => {
+        if (img.decode) {
+          img.decode().catch(() => {}).finally(resolve);
+        } else {
+          resolve();
+        }
+      };
+      img.addEventListener("load", done, { once: true });
+      img.addEventListener("error", resolve, { once: true });
+    });
+  });
+
+  await Promise.race([
+    Promise.all(decodePromises),
+    new Promise((r) => setTimeout(r, 2000))
+  ]);
+}
+
+// Chargement des photos et calcul de leur ratio d'origine
 async function init() {
-  // Sécurité : empêche de rester bloqué sur l'écran de chargement si une image tarde
-  const safetyTimer = setTimeout(hidePreloader, 4000);
+  // Filet de sécurité porté à 8 s pour éviter de lever le logo sur une grille vide
+  const safetyTimer = setTimeout(hidePreloader, 8000);
 
   try {
     const res = await fetch("photos.json", { cache: "no-cache" });
@@ -52,7 +82,9 @@ async function init() {
 
     allPhotos = await Promise.all(
       sorted.map(async (photo) => {
-        const ratio = await getImageRatio(photo.src);
+        const ratio = (photo.w && photo.h)
+          ? (photo.w / photo.h)
+          : await getImageRatio(photo.src);
         return {
           ...photo,
           ratio: ratio || 1.5,
@@ -66,6 +98,10 @@ async function init() {
     buildCollectionsView();
     bindEvents();
     handleHashRoute();
+
+    // Laisse le navigateur décoder et stabiliser la grille avant le fondu
+    await waitForVisibleImages();
+    await new Promise((r) => setTimeout(r, 250));
   } catch (err) {
     galleryEl.innerHTML = `<p class="loading-msg">Impossible de charger photos.json.</p>`;
     console.error(err);
@@ -179,12 +215,19 @@ function renderWall() {
 function createPhotoTile(photo, idx, styleObj) {
   const item = document.createElement("div");
   item.className = "gallery-item";
-  Object.assign(item.style, styleObj);
+  Object.assign(item.style, styleObj, {
+    aspectRatio: String(photo.ratio),
+    minWidth: "0"
+  });
 
   const img = document.createElement("img");
   img.src = photo.src;
   img.alt = photo.title || "Photographie";
-  img.loading = "lazy";
+  img.style.height = "100%";
+  img.style.objectFit = "cover";
+  if (idx >= 8) {
+    img.loading = "lazy";
+  }
 
   item.appendChild(img);
   item.addEventListener("click", () => openLightbox(idx));
