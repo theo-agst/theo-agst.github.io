@@ -64,7 +64,8 @@ body {
 }
 
 .brand-logo {
-  height: 34px; /* À ajuster entre 26px et 46px selon les proportions de ton logo */
+  height: 40px;
+  max-height: 40px;
   width: auto;
   display: block;
 }
