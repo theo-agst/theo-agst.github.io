@@ -382,7 +382,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 18px;
-  transition: opacity 0.5s ease, visibility 0.5s ease;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
 .preloader.is-hidden {
