@@ -34,19 +34,21 @@ function hidePreloader() {
   preloader.classList.add("is-hidden");
   setTimeout(() => {
     preloader.style.display = "none";
-  }, 550);
+  }, 350);
 }
 
-// Attend que les premières images visibles soient décodées avant de lever le rideau
+// Attend le décodage des premières photos visibles (plafonné à 800 ms max)
 async function waitForVisibleImages() {
   const selector = activeView === "collections"
     ? "#collections-grid img"
     : "#gallery img";
-  const imgs = Array.from(document.querySelectorAll(selector)).slice(0, 8);
+  const imgs = Array.from(document.querySelectorAll(selector)).slice(0, 6);
 
   const decodePromises = imgs.map((img) => {
-    if (img.complete && img.naturalWidth > 0) {
-      return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+    if (img.complete) {
+      return (img.naturalWidth > 0 && img.decode)
+        ? img.decode().catch(() => {})
+        : Promise.resolve();
     }
     return new Promise((resolve) => {
       const done = () => {
@@ -63,8 +65,51 @@ async function waitForVisibleImages() {
 
   await Promise.race([
     Promise.all(decodePromises),
-    new Promise((r) => setTimeout(r, 2000))
+    new Promise((r) => setTimeout(r, 800))
   ]);
+}
+
+// Chargement des photos et calcul de leur ratio d'origine
+async function init() {
+  // Filet de sécurité ramené à 4 s pour ne pas pénaliser les petites connexions
+  const safetyTimer = setTimeout(hidePreloader, 4000);
+
+  try {
+    const res = await fetch("photos.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error("Erreur HTTP " + res.status);
+    const data = await res.json();
+
+    // Tri chronologique décroissant (les plus récentes en haut)
+    const sorted = [...data].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+    allPhotos = await Promise.all(
+      sorted.map(async (photo) => {
+        const ratio = (photo.w && photo.h)
+          ? (photo.w / photo.h)
+          : await getImageRatio(photo.src);
+        return {
+          ...photo,
+          ratio: ratio || 1.5,
+          year: photo.date ? photo.date.slice(0, 4) : "Autre",
+          collections: Array.isArray(photo.collections) ? photo.collections : []
+        };
+      })
+    );
+
+    buildYearFilters();
+    buildCollectionsView();
+    bindEvents();
+    handleHashRoute();
+
+    // Décodage rapide sans pause artificielle ajoutée
+    await waitForVisibleImages();
+  } catch (err) {
+    galleryEl.innerHTML = `<p class="loading-msg">Impossible de charger photos.json.</p>`;
+    console.error(err);
+  } finally {
+    clearTimeout(safetyTimer);
+    requestAnimationFrame(hidePreloader);
+  }
 }
 
 // Chargement des photos et calcul de leur ratio d'origine
