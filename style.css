@@ -52,12 +52,21 @@ body {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-serif);
   font-size: 1.35rem;
   font-weight: 500;
   letter-spacing: 0.01em;
   color: var(--text);
   text-decoration: none;
+}
+
+.brand-logo {
+  height: 34px; /* À ajuster entre 26px et 46px selon les proportions de ton logo */
+  width: auto;
+  display: block;
 }
 
 .main-nav {
