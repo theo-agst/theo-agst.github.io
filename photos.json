@@ -2,10 +2,10 @@
   {
     "src": "images/IMG_8985 2.jpg",
     "date": "2025-08-07",
-    "title": "Tête de la Cassille, ALT. 3069m",
+    "title": "Tête de la Cassille, ALT. 3069M",
     "location": "Col du Chardonnet",
     "specs": "250mm · f/5,6 · ISO400",
-    "collections": ["Août 2025"]
+    "collections": ["Été 2025"]
   },
   {
     "src": "images/IMG_8953.jpg",
@@ -13,7 +13,7 @@
     "title": "Les Agneaux, ALT. 3664M",
     "location": "Col du Chardonnet",
     "specs": "100mm · f/5,6 · ISO160",
-    "collections": ["Août 2025"]
+    "collections": ["Été 2025"]
   },
   {
     "src": "images/IMG_8936 2.jpg",
@@ -21,10 +21,10 @@
     "title": "Barre des Écrins, ALT. 4102M",
     "location": "Col du Chardonnet",
     "specs": "55mm · f/4,5 · ISO160",
-    "collections": ["Août 2025"]
+    "collections": ["Été 2025"]
   },
   {
-    "src": "images/IMG_0517.jpg",
+    "src": "images/IMG_0517 2.jpg",
     "date": "2026-10-28",
     "title": "Lune sur le Combeynot",
     "location": "Briançon",
@@ -34,7 +34,7 @@
   {
     "src": "images/IMG_0406 2.jpg",
     "date": "2026-10-16",
-    "title": "Panda roux",
+    "title": "",
     "location": "Lyon",
     "specs": "250mm · f/11 · ISO6400",
     "collections": ["Automne 2026"]
@@ -42,7 +42,7 @@
   {
     "src": "images/IMG_0407 2.jpg",
     "date": "2026-10-16",
-    "title": "Panda roux",
+    "title": "",
     "location": "Lyon",
     "specs": "250mm · f/11 · ISO6400",
     "collections": ["Automne 2026"]
@@ -53,15 +53,23 @@
     "title": "Les Agneaux et la Barre des Écrins",
     "location": "Col du Chardonnet",
     "specs": "55mm · f/4,5 · ISO100",
-    "collections": ["Août 2025"]
+    "collections": ["Été 2025"]
   },
   {
     "src": "images/IMG_0221.jpg",
     "date": "2026-08-12",
-    "title": "Pic Gaspard",
+    "title": "Le Bec de l'Homme, ALT. 3454M",
     "location": "Col du Granon",
     "specs": "250mm · f/5,6 · ISO1250",
-    "collections": ["Août 2026"]
+    "collections": ["Été 2026"]
+  },
+  {
+    "src": "images/IMG_0236.jpg",
+    "date": "2026-08-12",
+    "title": "La Meije et le Pic Gaspard",
+    "location": "Col du Granon",
+    "specs": "110mm · f/10 · ISO100",
+    "collections": ["Été 2026"]
   },
   {
     "src": "images/IMG_8899 2.jpg",
@@ -69,18 +77,18 @@
     "title": "La Meije, ALT. 3983M",
     "location": "Col du Chardonnet",
     "specs": "55mm · f/4 · ISO250",
-    "collections": ["Août 2025"]
+    "collections": ["Été 2025"]
   },
   {
     "src": "images/IMG_0414 2.jpg",
     "date": "2026-10-16",
-    "title": "Panda roux",
+    "title": "",
     "location": "Lyon",
     "specs": "250mm · f/11 · ISO6400",
     "collections": ["Automne 2026"]
   },
   {
-    "src": "images/IMG_0462.jpg",
+    "src": "images/IMG_0462 2.jpg",
     "date": "2026-10-16",
     "title": "Vallée étroite",
     "location": "Névache",
@@ -88,20 +96,52 @@
     "collections": ["Automne 2026"]
   },
   {
-    "src": "images/IMG_7577.jpg",
+    "src": "images/IMG_7577 2.jpg",
     "date": "2025-01-12",
-    "title": "Mont Pelvoux, ALT. 3943 m",
+    "title": "Mont Pelvoux, ALT. 3943M",
     "location": "Col de Méa",
     "specs": "100mm · f/11 · ISO100",
     "collections": ["Hiver 2025"]
   },
   {
+    "src": "images/IMG_7594.jpg",
+    "date": "2025-01-12",
+    "title": "Clocher de Clouzis, ALT. 3338M",
+    "location": "Col de Méa",
+    "specs": "55mm · f/11 · ISO100",
+    "collections": ["Hiver 2025"]
+  },
+  {
     "src": "images/IMG_9918.jpg",
     "date": "2026-02-18",
-    "title": "@francois.mottet",
-    "location": "Serre Chevalier",
+    "title": "",
+    "location": "Serre Chevalier, @francois.mottet",
     "specs": "125mm · f/9 · ISO100",
     "collections": ["Hiver 2026"]
+  },
+  {
+    "src": "images/IMG_6630.jpg",
+    "date": "2024-08-21",
+    "title": "",
+    "location": "Col de la Ricelle",
+    "specs": "175mm · f/5,6 · ISO200",
+    "collections": ["Été 2024"]
+  },
+  {
+    "src": "images/IMG_0277.jpg",
+    "date": "2026-08-18",
+    "title": "Glacier du Casset",
+    "location": "Lac de la Douche",
+    "specs": "55mm · f/4 · ISO800",
+    "collections": ["Été 2026"]
+  },
+  {
+    "src": "images/IMG_2068.jpg",
+    "date": "2023-08-5",
+    "title": "",
+    "location": "Portofino",
+    "specs": "55mm · f/11 · ISO160",
+    "collections": ["Été 2023"]
   }
   
 ]
