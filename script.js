@@ -2,7 +2,7 @@ const GAP = 12;
 
 let allPhotos = [];
 let displayedPhotos = [];
-let activeView = "wall";       // "wall" | "collections" | "collection-detail"
+let activeView = "wall";
 let activeYear = "all";
 let activeCollection = null;
 let lightboxIndex = 0;
@@ -27,10 +27,24 @@ const lbDetails = document.getElementById("lb-details");
 
 document.getElementById("current-year").textContent = new Date().getFullYear();
 
+function hidePreloader() {
+  const preloader = document.getElementById("preloader");
+  if (!preloader || preloader.dataset.hidden === "true") return;
+  preloader.dataset.hidden = "true";
+  preloader.classList.add("is-hidden");
+  setTimeout(() => {
+    preloader.style.display = "none";
+  }, 550);
+}
+
 // Chargement des photos et calcul automatique de leur ratio d'origine
 async function init() {
+  // Sécurité : empêche de rester bloqué sur l'écran de chargement si une image tarde
+  const safetyTimer = setTimeout(hidePreloader, 4000);
+
   try {
-    const res = await fetch("photos.json");
+    const res = await fetch("photos.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error("Erreur HTTP " + res.status);
     const data = await res.json();
 
     // Tri chronologique décroissant (les plus récentes en haut)
@@ -56,10 +70,9 @@ async function init() {
     galleryEl.innerHTML = `<p class="loading-msg">Impossible de charger photos.json.</p>`;
     console.error(err);
   } finally {
-    const preloader = document.getElementById("preloader");
-    if (preloader) {
-      requestAnimationFrame(() => preloader.classList.add("is-hidden"));
-    }
+    clearTimeout(safetyTimer);
+    requestAnimationFrame(hidePreloader);
+  }
 }
 
 function getImageRatio(src) {
@@ -113,7 +126,6 @@ function renderWall() {
   const containerWidth = galleryEl.clientWidth;
   if (containerWidth <= 0) return;
 
-  // Sur petit écran mobile : 1 photo pleine largeur par ligne, ratio natif respecté
   if (containerWidth < 520) {
     displayedPhotos.forEach((photo, idx) => {
       const row = document.createElement("div");
@@ -137,10 +149,8 @@ function renderWall() {
 
     items.forEach(({ photo, idx }) => {
       if (justify) {
-        // Largeur distribuée au ratio exact : toutes les photos de la ligne ont la même hauteur
         rowEl.appendChild(createPhotoTile(photo, idx, { flex: `${photo.ratio} 1 0%` }));
       } else {
-        // Dernière ligne incomplète : hauteur plafonnée pour éviter d'étirer une photo seule
         const fixedWidth = Math.round(targetHeight * photo.ratio);
         rowEl.appendChild(createPhotoTile(photo, idx, { flex: `0 0 ${fixedWidth}px` }));
       }
@@ -181,7 +191,7 @@ function createPhotoTile(photo, idx, styleObj) {
   return item;
 }
 
-// Construction de la page Collections à partir des étiquettes de photos.json
+// Construction de la page Collections
 function buildCollectionsView() {
   const map = new Map();
 
@@ -309,7 +319,7 @@ function formatDate(dateStr) {
   return date.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
 }
 
-// Événements (navigation, clavier, tactile, redimensionnement)
+// Événements
 function bindEvents() {
   navBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
