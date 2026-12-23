@@ -64,7 +64,7 @@ body {
 }
 
 .brand-logo {
-  height: 65px; /* À ajuster selon tes goûts (ex. 48px à 70px) */
+  height: 75px; /* À ajuster selon tes goûts (ex. 48px à 70px) */
   width: auto;
   display: block;
 }
@@ -392,7 +392,7 @@ body {
 }
 
 .preloader-logo {
-  height: 75px;
+  height: 175px;
   width: auto;
   display: block;
   animation: preloaderPulse 2s ease-in-out infinite;
