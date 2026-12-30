@@ -7,7 +7,7 @@
     "specs": "250mm · f/5,6 · ISO400",
     "featured": true,
     "hero": true,
-    "collections": ["Crête du Chardonnet"]
+    "collections": ["Crête du Chardonnet","Faune"]
   },
   {
     "src": "images/IMG_8953.jpg",
@@ -45,7 +45,7 @@
     "location": "Lyon",
     "specs": "250mm · f/11 · ISO6400",
     "featured": true,
-    "collections": []
+    "collections": ["Faune"]
   },
   {
     "src": "images/IMG_0407 2.jpg",
@@ -54,7 +54,7 @@
     "location": "Lyon",
     "specs": "250mm · f/11 · ISO6400",
     "featured": false,
-    "collections": []
+    "collections": ["Faune"]
   },
   {
     "src": "images/IMG_8948 2.jpg",
@@ -100,7 +100,7 @@
     "location": "Lyon",
     "specs": "250mm · f/11 · ISO6400",
     "featured": false,
-    "collections": []
+    "collections": ["Faune"]
   },
   {
     "src": "images/IMG_0462 2.jpg",
@@ -145,7 +145,7 @@
     "location": "Col de la Ricelle",
     "specs": "175mm · f/5,6 · ISO200",
     "featured": false,
-    "collections": []
+    "collections": ["Faune"]
   },
   {
     "src": "images/IMG_0277.jpg",
@@ -232,6 +232,6 @@
     "location": "Briançon",
     "specs": "250mm · f/5,6 · ISO200",
     "featured": true,
-    "collections": []
+    "collections": ["Faune"]
   }
 ]
